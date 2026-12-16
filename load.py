@@ -19,7 +19,8 @@ for path in glob.glob("data/raw/*.json"):
             " currency, employment, schedule, created_at, url) "
             "VALUES "
             "(:id, :job_name, :company, :region, :salary_min, :salary_max, "
-            " :currency, :employment, :schedule, :created_at, :url)",
+            " :currency, :employment, :schedule, :created_at, :url)"
+            "ON CONFLICT (id) DO NOTHING",
             id=v["id"],
             job_name=v["job-name"],
             company=v["company"]["name"],
