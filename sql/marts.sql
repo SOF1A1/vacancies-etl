@@ -17,3 +17,12 @@ FROM vacancies
 GROUP BY company
 HAVING COUNT(*) > 1
 ORDER BY vacancies DESC;
+
+-- Витрина: зарплаты по занятости
+CREATE OR REPLACE VIEW salary_by_employment AS
+SELECT employment,
+       COUNT(*) AS vacancies,
+       ROUND(AVG(salary_min)) AS avg_min
+FROM vacancies
+GROUP BY employment
+ORDER BY vacancies DESC;
