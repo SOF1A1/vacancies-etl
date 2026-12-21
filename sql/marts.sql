@@ -26,3 +26,21 @@ SELECT employment,
 FROM vacancies
 GROUP BY employment
 ORDER BY vacancies DESC;
+
+
+-- Справочник регионов
+CREATE TABLE IF NOT EXISTS dim_regions (
+    region_id SERIAL PRIMARY KEY,
+    name TEXT UNIQUE NOT NULL
+);
+
+INSERT INTO dim_regions (name)
+SELECT DISTINCT region FROM vacancies
+ON CONFLICT (name) DO NOTHING;
+
+ALTER TABLE vacancies ADD COLUMN IF NOT EXISTS region_id INT;
+
+UPDATE vacancies v
+SET region_id = r.region_id
+FROM dim_regions r
+WHERE r.name = v.region;
