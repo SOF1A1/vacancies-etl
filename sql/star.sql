@@ -12,3 +12,9 @@ UPDATE vacancies v
 SET company_id = c.company_id
 FROM dim_companies c
 WHERE c.name = v.company;
+
+ALTER TABLE vacancies
+  ADD CONSTRAINT fk_vacancies_region
+    FOREIGN KEY (region_id) REFERENCES dim_regions(region_id),
+  ADD CONSTRAINT fk_vacancies_company
+    FOREIGN KEY (company_id) REFERENCES dim_companies(company_id);
