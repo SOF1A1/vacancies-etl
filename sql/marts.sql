@@ -33,7 +33,6 @@ CREATE TABLE IF NOT EXISTS dim_regions (
     region_id SERIAL PRIMARY KEY,
     name TEXT UNIQUE NOT NULL
 );
-
 INSERT INTO dim_regions (name)
 SELECT DISTINCT region FROM vacancies
 ON CONFLICT (name) DO NOTHING;

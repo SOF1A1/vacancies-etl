@@ -33,3 +33,18 @@ for path in glob.glob("data/raw/*.json"):
             created_at=v["creation-date"],
             url=v["vac_url"],
         )
+con.run ("""INSERT INTO dim_regions(name)
+            SELECT DISTINCT region FROM vacancies
+            ON CONFLICT (name) DO NOTHING""")
+con.run ("""UPDATE vacancies v
+            SET region_id = r.region_id
+            FROM dim_regions r
+            WHERE r.name = v.region AND v.region_id is NULL""")
+
+con.run ("""INSERT INTO dim_vacancies(name)
+            SELECT DISTINCT company FROM vacancies
+            ON CONFLICT (name) DO NOTHING""")
+con.run ("""UPDATE vacancies v
+            SET company_id = c.company_id
+            FROM dim_companies c
+            WHERE r.name = v.company AND v.rcompany_id is NULL""")
